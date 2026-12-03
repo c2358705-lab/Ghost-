@@ -1,0 +1,10 @@
+import streamlit as st
+st.title("Value")
+st.write("This is site of value")
+RATES = {
+    "USD": 90.0,
+    "EUR": 98.0
+}
+x = st.number_input("", min_value=0.0, value=1.0)
+currency = st.selectbox("Валюта", list(RATES.keys()))
+st.success(f"{x * RATES[currency]:.2f} RUB")
